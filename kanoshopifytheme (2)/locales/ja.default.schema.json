@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "header": {
+      "name": "ヘッダー",
+      "settings": {
+        "logo": { "label": "ロゴ画像" },
+        "menu": { "label": "メインメニュー" }
+      }
+    },
+    "footer": {
+      "name": "フッター",
+      "settings": {
+        "text": { "label": "テキスト" },
+        "menu": { "label": "フッターメニュー" }
+      }
+    },
+    "hero": {
+      "name": "ヒーロー",
+      "settings": {
+        "image": { "label": "背景画像" },
+        "heading": { "label": "見出し" },
+        "subheading": { "label": "サブ見出し" },
+        "button_label": { "label": "ボタンのラベル" },
+        "button_url": { "label": "ボタンのリンク先" }
+      }
+    },
+    "featured_collection": {
+      "name": "おすすめ商品",
+      "settings": {
+        "title": { "label": "タイトル" },
+        "collection": { "label": "コレクション" },
+        "products_to_show": { "label": "表示する商品数" }
+      }
+    },
+    "main_product": { "name": "商品ページ" },
+    "main_collection": { "name": "コレクションページ" },
+    "main_cart": { "name": "カートページ" },
+    "main_page": { "name": "固定ページ" }
+  },
+  "settings": {
+    "colors": {
+      "name": "カラー",
+      "text": { "label": "テキストカラー" },
+      "background": { "label": "背景カラー" }
+    }
+  }
+}

@@ -1,0 +1,38 @@
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <div class="site-footer__block">
+      <p class="site-footer__heading">{{ shop.name }}</p>
+      {%- if section.settings.text != blank -%}
+        <div class="site-footer__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    <nav class="site-footer__nav">
+      {%- for link in section.settings.menu.links -%}
+        <a href="{{ link.url }}">{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+  </div>
+  <div class="site-footer__bottom container">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:sections.footer.settings.text.label"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.footer.settings.menu.label",
+      "default": "footer"
+    }
+  ]
+}
+{% endschema %}

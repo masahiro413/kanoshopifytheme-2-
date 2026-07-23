@@ -1,0 +1,27 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Kano Simple Store",
+    "theme_version": "1.0.0",
+    "theme_author": "Kano",
+    "theme_support_email": "masahirokano503@gmail.com",
+    "theme_documentation_url": "https://github.com/masahiro413/Kano"
+  },
+  {
+    "name": "t:settings.colors.name",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "t:settings.colors.text.label",
+        "default": "#1a1a1a"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "t:settings.colors.background.label",
+        "default": "#ffffff"
+      }
+    ]
+  }
+]

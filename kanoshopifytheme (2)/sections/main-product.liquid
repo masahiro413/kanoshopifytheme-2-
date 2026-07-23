@@ -1,0 +1,70 @@
+{%- assign product = product -%}
+<section class="product container">
+  <div class="product__media">
+    {%- if product.featured_image != blank -%}
+      <img
+        id="ProductImage-{{ section.id }}"
+        src="{{ product.featured_image | image_url: width: 800 }}"
+        alt="{{ product.featured_image.alt | escape }}"
+        width="800"
+        height="{{ 800 | divided_by: product.featured_image.aspect_ratio }}"
+      >
+    {%- endif -%}
+  </div>
+
+  <div class="product__info">
+    <h1 class="product__title">{{ product.title }}</h1>
+    <div class="product__price" data-product-price>
+      {%- render 'price', variant: product.selected_or_first_available_variant -%}
+    </div>
+
+    {%- if product.description != blank -%}
+      <div class="product__description">{{ product.description }}</div>
+    {%- endif -%}
+
+    {%- form 'product', product, id: 'ProductForm', class: 'product-form' -%}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}" data-variant-id>
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <div class="product-form__option">
+            <label for="Option-{{ section.id }}-{{ forloop.index0 }}">{{ option.name }}</label>
+            <select id="Option-{{ section.id }}-{{ forloop.index0 }}" data-option-index="{{ forloop.index0 }}" class="product-form__select">
+              {%- for value in option.values -%}
+                <option value="{{ value | escape }}"{% if option.selected_value == value %} selected="selected"{% endif %}>{{ value }}</option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      <button
+        type="submit"
+        name="add"
+        class="button product-form__submit"
+        data-add-to-cart
+        {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+      >
+        <span data-add-to-cart-text>
+          {%- if product.selected_or_first_available_variant.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </span>
+      </button>
+      <p class="product-form__message" data-product-form-message role="status" hidden></p>
+    {%- endform -%}
+  </div>
+
+  <script type="application/json" data-product-variants>
+    {{ product.variants | json }}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "settings": []
+}
+{% endschema %}

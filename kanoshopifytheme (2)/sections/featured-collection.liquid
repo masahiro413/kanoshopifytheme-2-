@@ -1,0 +1,32 @@
+<section class="featured-collection container">
+  {%- if section.settings.title != blank -%}
+    <h2 class="section-heading">{{ section.settings.title }}</h2>
+  {%- endif -%}
+
+  {%- assign collection = collections[section.settings.collection] -%}
+  <div class="product-grid">
+    {%- if collection != blank -%}
+      {%- for product in collection.products limit: section.settings.products_to_show -%}
+        {%- render 'product-card', product: product -%}
+      {%- else -%}
+        <p>{{ 'general.no_products' | t }}</p>
+      {%- endfor -%}
+    {%- else -%}
+      <p>{{ 'general.no_collection' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured_collection.name",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:sections.featured_collection.settings.title.label", "default": "Featured products" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured_collection.settings.collection.label" },
+    { "type": "range", "id": "products_to_show", "label": "t:sections.featured_collection.settings.products_to_show.label", "min": 2, "max": 12, "step": 1, "default": 8 }
+  ],
+  "presets": [
+    { "name": "t:sections.featured_collection.name" }
+  ]
+}
+{% endschema %}

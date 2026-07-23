@@ -1,0 +1,19 @@
+{%- comment -%}
+  Renders a product card for grids.
+  Accepts: product (object)
+{%- endcomment -%}
+<a href="{{ product.url }}" class="product-card">
+  <div class="product-card__media">
+    {%- if product.featured_image != blank -%}
+      <img
+        src="{{ product.featured_image | image_url: width: 500 }}"
+        alt="{{ product.featured_image.alt | escape }}"
+        width="500"
+        height="{{ 500 | divided_by: product.featured_image.aspect_ratio }}"
+        loading="lazy"
+      >
+    {%- endif -%}
+  </div>
+  <p class="product-card__title">{{ product.title }}</p>
+  {%- render 'price', variant: product.selected_or_first_available_variant -%}
+</a>

@@ -1,0 +1,27 @@
+{
+  "general": {
+    "cart": "カート",
+    "no_products": "商品がありません。",
+    "no_collection": "コレクションが設定されていません。",
+    "previous": "前へ",
+    "next": "次へ"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "カートに追加",
+      "sold_out": "売り切れ"
+    }
+  },
+  "cart": {
+    "title": "カート",
+    "empty": "カートは空です。",
+    "continue_shopping": "買い物を続ける",
+    "product": "商品",
+    "price": "価格",
+    "quantity": "数量",
+    "total": "小計",
+    "subtotal": "合計",
+    "update": "更新",
+    "checkout": "レジに進む"
+  }
+}

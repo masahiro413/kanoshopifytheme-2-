@@ -1,0 +1,60 @@
+<section class="cart container">
+  <h1 class="section-heading">{{ 'cart.title' | t }}</h1>
+
+  {%- if cart.item_count == 0 -%}
+    <p>{{ 'cart.empty' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.continue_shopping' | t }}</a>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" class="cart-form">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>{{ 'cart.product' | t }}</th>
+            <th>{{ 'cart.price' | t }}</th>
+            <th>{{ 'cart.quantity' | t }}</th>
+            <th>{{ 'cart.total' | t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- for item in cart.items -%}
+            <tr class="cart-table__row">
+              <td class="cart-table__product">
+                {%- if item.image != blank -%}
+                  <img src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title | escape }}" width="60" height="{{ 60 | divided_by: item.image.aspect_ratio }}">
+                {%- endif -%}
+                <a href="{{ item.url }}">{{ item.product.title }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <div class="cart-table__variant">{{ item.variant.title }}</div>
+                {%- endunless -%}
+              </td>
+              <td>{{ item.original_price | money }}</td>
+              <td>
+                <input
+                  type="number"
+                  name="updates[{{ item.key }}]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  aria-label="{{ 'cart.quantity' | t }}"
+                >
+              </td>
+              <td>{{ item.original_line_price | money }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+
+      <div class="cart__footer">
+        <p class="cart__subtotal">{{ 'cart.subtotal' | t }}: {{ cart.total_price | money }}</p>
+        <button type="submit" name="update" class="button">{{ 'cart.update' | t }}</button>
+        <button type="submit" name="checkout" class="button button--primary">{{ 'cart.checkout' | t }}</button>
+      </div>
+    </form>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "settings": []
+}
+{% endschema %}
